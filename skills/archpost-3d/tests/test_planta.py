@@ -61,3 +61,12 @@ def test_brief_sem_ambientes_da_erro_claro(tmp_path):
 def test_brief_sem_lote_da_erro_claro(tmp_path):
     with pytest.raises(ValueError, match="lote"):
         planta.desenhar_planta({"ambientes": [amb("Sala", 0, 0, 4, 3)]}, tmp_path)
+
+
+def test_run_aceita_brief_salvo_com_bom_do_windows(tmp_path):
+    (tmp_path / "00-brief").mkdir()
+    (tmp_path / "01-planta").mkdir()
+    texto = json.dumps(brief([amb("Sala", 0, 0, 4, 3)]))
+    (tmp_path / "00-brief" / "brief.json").write_bytes(b"\xef\xbb\xbf" + texto.encode("utf-8"))
+    planta.run(tmp_path)
+    assert (tmp_path / "01-planta" / "planta.png").is_file()

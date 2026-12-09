@@ -65,7 +65,7 @@ def montar_composicao(storyboard: dict, preset: dict) -> dict:
 def _carregar_preset(project: Path) -> dict:
     for candidato in (project / "00-brief" / "preset.json", PRESET_PADRAO):
         if candidato.is_file():
-            return json.loads(candidato.read_text(encoding="utf-8"))
+            return json.loads(candidato.read_text(encoding="utf-8-sig"))
     return {}
 
 
@@ -79,7 +79,7 @@ def run(project: Path, pptx: bool = True) -> None:
     project = Path(project)
     pasta = project / "08-conteudo"
     pasta.mkdir(exist_ok=True)
-    storyboard = json.loads((project / "02-composicao" / "storyboard.json").read_text(encoding="utf-8"))
+    storyboard = json.loads((project / "02-composicao" / "storyboard.json").read_text(encoding="utf-8-sig"))
     assets = pasta / "assets"
     assets.mkdir(exist_ok=True)
     for s in storyboard["slides"]:

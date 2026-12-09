@@ -32,7 +32,7 @@ def find_blender(base: Path, env: Mapping[str, str],
         return found
     settings = base / "caminho-blender.txt"
     if settings.is_file():
-        lines = settings.read_text(encoding="utf-8").splitlines()
+        lines = settings.read_text(encoding="utf-8-sig").splitlines()
         found = _valid(lines[0] if lines else None)
         if found:
             return found

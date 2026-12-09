@@ -38,7 +38,7 @@ def run(project: Path, finder: Callable[[], Path] = default_blender) -> None:
     origem = project / "03-modelo" / "modelo.blend"
     destino = pasta / "modelo-componentes.blend"
     arquivo = pasta / "escolhidos.json"
-    dados = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.is_file() else []
+    dados = json.loads(arquivo.read_text(encoding="utf-8-sig")) if arquivo.is_file() else []
     validar_escolhidos(dados)
     if not dados:
         shutil.copyfile(origem, destino)
@@ -50,7 +50,7 @@ def run(project: Path, finder: Callable[[], Path] = default_blender) -> None:
         capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"O Blender informou falha ao importar os componentes.\n{proc.stdout[-800:]}")
-    medidas = json.loads((pasta / "medidas.json").read_text(encoding="utf-8"))
+    medidas = json.loads((pasta / "medidas.json").read_text(encoding="utf-8-sig"))
     ruins = [i["nome"] for i in dados if not checar_escala(medidas[i["nome"]], i["altura_esperada_m"])]
     if ruins:
         destino.unlink(missing_ok=True)

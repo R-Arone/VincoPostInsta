@@ -64,16 +64,16 @@ def run_cameras(project: Path, finder: Callable[[], Path] = default_blender) -> 
     pasta.mkdir(exist_ok=True)
     arquivo = pasta / "cameras.json"
     if not arquivo.is_file():
-        planta = json.loads((project / "01-planta" / "planta.json").read_text(encoding="utf-8"))
+        planta = json.loads((project / "01-planta" / "planta.json").read_text(encoding="utf-8-sig"))
         arquivo.write_text(json.dumps(cameras_padrao(planta), ensure_ascii=False, indent=2), encoding="utf-8")
-    validar_cameras(json.loads(arquivo.read_text(encoding="utf-8")))
+    validar_cameras(json.loads(arquivo.read_text(encoding="utf-8-sig")))
     _chamar_blender(finder(), blend_para_render(project), arquivo, pasta, 16, "previa-")
 
 
 def run_render(project: Path, amostras: int = 100, finder: Callable[[], Path] = default_blender) -> None:
     project = Path(project)
     arquivo = project / "05-cameras" / "cameras.json"
-    validar_cameras(json.loads(arquivo.read_text(encoding="utf-8")))
+    validar_cameras(json.loads(arquivo.read_text(encoding="utf-8-sig")))
     pasta = project / "06-render"
     pasta.mkdir(exist_ok=True)
     _chamar_blender(finder(), blend_para_render(project), arquivo, pasta, amostras, "")

@@ -14,7 +14,7 @@ BLENDER_SCRIPT = Path(__file__).resolve().parent / "blender" / "build_model.py"
 
 def run(project: Path, finder: Callable[[], Path] = default_blender) -> None:
     project = Path(project)
-    planta = json.loads((project / "01-planta" / "planta.json").read_text(encoding="utf-8"))
+    planta = json.loads((project / "01-planta" / "planta.json").read_text(encoding="utf-8-sig"))
     pasta = project / "03-modelo"
     pasta.mkdir(exist_ok=True)
     objetos = [{"nome": nome, "vertices": verts, "faces": faces}

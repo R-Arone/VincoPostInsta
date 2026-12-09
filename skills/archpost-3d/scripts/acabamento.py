@@ -46,8 +46,8 @@ def run(project: Path) -> None:
     project = Path(project)
     pasta = project / "07-acabamento"
     pasta.mkdir(exist_ok=True)
-    brief = json.loads((project / "00-brief" / "brief.json").read_text(encoding="utf-8"))
-    cameras = json.loads((project / "05-cameras" / "cameras.json").read_text(encoding="utf-8"))
+    brief = json.loads((project / "00-brief" / "brief.json").read_text(encoding="utf-8-sig"))
+    cameras = json.loads((project / "05-cameras" / "cameras.json").read_text(encoding="utf-8-sig"))
     nomes = [c["nome"] for c in cameras]
     blocos = [f"## {n}\n\n{gerar_prompt(brief, n)}" for n in nomes]
     (pasta / "prompt.md").write_text("# Prompts de acabamento\n\n" + "\n".join(blocos), encoding="utf-8")

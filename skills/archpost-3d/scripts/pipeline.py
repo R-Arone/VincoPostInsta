@@ -96,7 +96,7 @@ def load_manifest(project: Path) -> dict:
     path = Path(project) / "pipeline.json"
     if not path.is_file():
         raise FileNotFoundError(f"Não encontrei pipeline.json em {project}.")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def missing_inputs(project: Path, stage_id: int) -> List[str]:

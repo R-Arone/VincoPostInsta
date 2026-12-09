@@ -78,5 +78,5 @@ def desenhar_planta(brief: dict, destino: Path) -> dict:
 
 def run(project: Path) -> None:
     project = Path(project)
-    brief = json.loads((project / "00-brief" / "brief.json").read_text(encoding="utf-8"))
+    brief = json.loads((project / "00-brief" / "brief.json").read_text(encoding="utf-8-sig"))
     desenhar_planta(brief, project / "01-planta")
