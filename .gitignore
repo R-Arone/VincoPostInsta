@@ -1,0 +1,32 @@
+# Ambientes locais
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Saídas e material de projeto
+outputs/
+exportacao/
+editavel/
+clientes/
+private/
+originais/
+renders/
+*.pptx
+*.zip
+*.skp
+*.skb
+*.layout
+*.dwg
+*.dxf
+
+# Identidade e arquivos privados de marcas
+brand-profile.json
+*-brand-profile.json
+brand-preset.json
+*-archpost-preset.json

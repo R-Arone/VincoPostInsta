@@ -1,0 +1,13 @@
+{
+  "name": "archpost-export",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Exportação local de composições Archpost para PPTX",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.5"
+  }
+}

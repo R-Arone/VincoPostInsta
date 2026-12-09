@@ -1,0 +1,168 @@
+{
+  "format": "carousel",
+  "size": [
+    1080,
+    1350
+  ],
+  "slides": [
+    {
+      "background": "#F4EEE3",
+      "alt": "Capa de exemplo sobre luz no estar",
+      "layers": [
+        {
+          "type": "rect",
+          "box": [
+            0,
+            0,
+            1080,
+            690
+          ],
+          "fill": "#DFC5AF"
+        },
+        {
+          "type": "rect",
+          "box": [
+            96,
+            138,
+            888,
+            414
+          ],
+          "fill": "#CFAD94"
+        },
+        {
+          "type": "text",
+          "box": [
+            82,
+            786,
+            916,
+            170
+          ],
+          "text": "Luz no estar",
+          "size": 112,
+          "font": "serif",
+          "color": "#31251E"
+        },
+        {
+          "type": "text",
+          "box": [
+            84,
+            1004,
+            910,
+            161
+          ],
+          "text": "Um exemplo de composição editável.",
+          "size": 48,
+          "font": "sans",
+          "color": "#31251E"
+        }
+      ]
+    },
+    {
+      "background": "#F4EEE3",
+      "alt": "Diagrama simples de três pontos de luz",
+      "layers": [
+        {
+          "type": "text",
+          "box": [
+            82,
+            125,
+            916,
+            270
+          ],
+          "text": "Três pontos\nde luz",
+          "size": 100,
+          "font": "serif",
+          "color": "#31251E"
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              135,
+              561
+            ],
+            [
+              540,
+              561
+            ],
+            [
+              945,
+              561
+            ]
+          ],
+          "fill": "#A2725B",
+          "width": 5
+        },
+        {
+          "type": "rect",
+          "box": [
+            113,
+            539,
+            44,
+            44
+          ],
+          "fill": "#5B483A"
+        },
+        {
+          "type": "rect",
+          "box": [
+            518,
+            539,
+            44,
+            44
+          ],
+          "fill": "#5B483A"
+        },
+        {
+          "type": "rect",
+          "box": [
+            923,
+            539,
+            44,
+            44
+          ],
+          "fill": "#5B483A"
+        },
+        {
+          "type": "text",
+          "box": [
+            103,
+            651,
+            260,
+            100
+          ],
+          "text": "Geral",
+          "size": 50,
+          "font": "sans",
+          "color": "#31251E"
+        },
+        {
+          "type": "text",
+          "box": [
+            440,
+            651,
+            260,
+            100
+          ],
+          "text": "Leitura",
+          "size": 50,
+          "font": "sans",
+          "color": "#31251E"
+        },
+        {
+          "type": "text",
+          "box": [
+            745,
+            651,
+            260,
+            100
+          ],
+          "text": "Destaque",
+          "size": 50,
+          "font": "sans",
+          "color": "#31251E"
+        }
+      ]
+    }
+  ]
+}

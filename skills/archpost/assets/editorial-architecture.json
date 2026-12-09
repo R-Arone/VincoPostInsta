@@ -1,0 +1,109 @@
+{
+  "preset_version": 1,
+  "id": "editorial-architecture",
+  "size": [
+    1080,
+    1350
+  ],
+  "visual": {
+    "palette": {
+      "paper": "#F4EEE3",
+      "ink": "#31251E",
+      "warm_gray": "#5B483A",
+      "line": "#D4B7A4"
+    },
+    "typography": "Títulos serifados, corpo sem serifa e etiquetas pequenas.",
+    "cover": "Fotografia em sangria, com texto em área de menor contraste visual.",
+    "body": "Fotografia predominante, com texto sobre a imagem ou abaixo dela.",
+    "voice": "Tom próximo e concreto. Descreva como usar o ambiente."
+  },
+  "closing": {
+    "background": "#F4EEE3",
+    "layers": [
+      {
+        "type": "image",
+        "path": "{{image}}",
+        "box": [
+          0,
+          0,
+          1080,
+          706
+        ],
+        "crop": [
+          0.5,
+          0.93
+        ]
+      },
+      {
+        "type": "text",
+        "box": [
+          80,
+          760,
+          920,
+          215
+        ],
+        "text": "Qual ideia é a\nsua cara?",
+        "size": 89,
+        "font": "serif",
+        "color": "#31251E",
+        "line_gap": -17,
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "box": [
+          83,
+          1002,
+          915,
+          175
+        ],
+        "text": "{{body}}",
+        "size": 43,
+        "font": "sans",
+        "color": "#5B483A",
+        "line_gap": -3,
+        "align": "left"
+      },
+      {
+        "type": "rect",
+        "box": [
+          84,
+          1218,
+          911,
+          2
+        ],
+        "fill": "#D4B7A4"
+      },
+      {
+        "type": "text",
+        "box": [
+          82,
+          1289,
+          438,
+          31
+        ],
+        "text": "arquitetura e interiores",
+        "size": 24,
+        "font": "sans",
+        "color": "#5B483A",
+        "line_gap": 0,
+        "align": "left"
+      },
+      {
+        "type": "text",
+        "box": [
+          548,
+          1289,
+          450,
+          31
+        ],
+        "text": "estudo conceitual",
+        "size": 24,
+        "font": "sans",
+        "color": "#5B483A",
+        "line_gap": 0,
+        "align": "right"
+      }
+    ]
+  }
+}
