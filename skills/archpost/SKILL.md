@@ -1,11 +1,13 @@
 ---
 name: archpost
-description: Cria artes finais originais para Instagram sobre arquitetura e design de interiores a partir de um perfil de referência e um tema. Use para carrosséis, infográficos, posts estáticos e Reels que precisam seguir a identidade visual de um perfil analisado.
+description: Cria artes finais originais para Instagram sobre arquitetura e design de interiores a partir de um tema e de um perfil de referência informado ou predefinido. Use para carrosséis, infográficos, posts estáticos e Reels que precisam seguir a identidade visual de um perfil analisado.
 ---
 
 # Archpost
 
-Receba uma URL ou @usuário do Instagram e um tema. Aceite formato e quantidade como opcionais. Com os dois campos essenciais, avance sem pedir decisões criativas de rotina. Use o idioma do usuário e o tom observado no perfil. Use formatos e quantidade informados; na ausência deles, escolha conforme conteúdo e histórico. Para tema didático em carrossel, comece com 5 a 7 slides quando a amostra não indicar outro ritmo. Use uma peça para post estático; no Reel, use a quantidade informada como número de cenas.
+Receba um tema e aceite uma URL ou @usuário do Instagram como referência opcional. Dê prioridade ao perfil informado no pedido. Se ele for omitido, use o campo `instagram` de [defaults.json](defaults.json), na mesma pasta deste arquivo. Se nenhum perfil puder ser resolvido, peça a URL ou o @usuário. Aplique as mesmas regras de evidência visual ao perfil padrão.
+
+Aceite formato e quantidade como opcionais. Com tema e referência resolvidos, avance sem pedir decisões criativas de rotina. Use o idioma do usuário e o tom observado no perfil. Siga o formato e a quantidade pedidos. Se algum deles for omitido, escolha conforme conteúdo e histórico. Para tema didático em carrossel, comece com 5 a 7 slides quando a amostra não indicar outro ritmo. Use uma peça para post estático e trate a quantidade informada para Reel como número de cenas.
 
 ## 1. Analisar e guardar a referência
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Archpost"
   short_description: "Cria posts de arquitetura para Instagram"
-  default_prompt: "Use $archpost com @perfil e o tema luz natural em salas pequenas."
+  default_prompt: "Use $archpost para criar um carrossel sobre luz natural em salas pequenas."
