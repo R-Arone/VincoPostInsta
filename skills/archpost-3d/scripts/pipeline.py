@@ -137,19 +137,20 @@ def run_stages(project: Path, ids: List[int],
     return result
 
 
+def _lazy(module: str, func: str) -> Callable[[Path], None]:
+    """Importa o módulo só ao executar, para que um erro de import vire falha da etapa."""
+    def runner(project: Path) -> None:
+        getattr(__import__(module), func)(project)
+    return runner
+
+
 def default_runners() -> Dict[int, Callable[[Path], None]]:
-    """Executores automáticos disponíveis; cada módulo é importado só quando existe."""
-    runners: Dict[int, Callable[[Path], None]] = {}
-    for stage_id, module, func in (
-        (1, "planta", "run"), (3, "modelo", "run"), (4, "componentes", "run"),
-        (5, "cameras", "run_cameras"), (6, "cameras", "run_render"),
-        (7, "acabamento", "run"), (8, "conteudo", "run"),
-    ):
-        try:
-            runners[stage_id] = getattr(__import__(module), func)
-        except ImportError:
-            continue
-    return runners
+    """Executores automáticos de cada etapa que tem script."""
+    return {
+        1: _lazy("planta", "run"), 3: _lazy("modelo", "run"), 4: _lazy("componentes", "run"),
+        5: _lazy("cameras", "run_cameras"), 6: _lazy("cameras", "run_render"),
+        7: _lazy("acabamento", "run"), 8: _lazy("conteudo", "run"),
+    }
 
 
 def _parse_ids(text: Optional[str]) -> Optional[List[int]]:

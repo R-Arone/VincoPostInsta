@@ -32,7 +32,7 @@ def test_capa_tem_foto_em_sangria():
     comp = conteudo.montar_composicao(storyboard(), PRESET)
     primeira = comp["slides"][0]["layers"][0]
     assert primeira["type"] == "image" and primeira["box"] == [0, 0, 1080, 1350]
-    assert primeira["path"] == "assets/fachada.png"
+    assert primeira["path"] == "assets/06-render-fachada.png"
 
 
 def test_rodape_estudo_conceitual_so_para_render():
@@ -80,3 +80,18 @@ def test_run_gera_pptx(tmp_path):
     preparar(tmp_path)
     conteudo.run(tmp_path, pptx=True)
     assert (tmp_path / "08-conteudo" / "post.pptx").stat().st_size > 1000
+
+
+def test_imagens_com_mesmo_nome_em_pastas_diferentes_nao_colidem(tmp_path):
+    preparar(tmp_path)
+    (tmp_path / "07-acabamento" / "ia").mkdir(parents=True)
+    Image.new("RGB", (1080, 1350), "#112233").save(tmp_path / "07-acabamento" / "ia" / "fachada.png")
+    sb = storyboard()
+    sb["slides"][1]["imagem"] = "07-acabamento/ia/fachada.png"
+    (tmp_path / "02-composicao" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
+    conteudo.run(tmp_path, pptx=False)
+    comp = json.loads((tmp_path / "08-conteudo" / "composicao.json").read_text(encoding="utf-8"))
+    caminhos = [s["layers"][0]["path"] for s in comp["slides"]]
+    assert caminhos[0] != caminhos[1]
+    assert Image.open(tmp_path / "08-conteudo" / caminhos[0]).getpixel((5, 5)) != \
+        Image.open(tmp_path / "08-conteudo" / caminhos[1]).getpixel((5, 5))

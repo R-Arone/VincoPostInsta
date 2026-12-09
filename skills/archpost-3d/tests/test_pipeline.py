@@ -67,3 +67,19 @@ def test_cli_mark_atualiza_status(tmp_path):
 def test_cli_status_projeto_inexistente_nao_levanta(tmp_path, capsys):
     assert pipeline.main(["--raiz", str(tmp_path), "status", "nao-existe"]) == 2
     assert "pipeline.json" in capsys.readouterr().err
+
+
+def test_executor_com_erro_de_import_nao_some_em_silencio(tmp_path, monkeypatch):
+    import builtins
+    real = builtins.__import__
+
+    def falso(nome, *a, **k):
+        if nome == "planta":
+            raise ModuleNotFoundError("No module named 'PIL'", name="PIL")
+        return real(nome, *a, **k)
+
+    monkeypatch.setattr(builtins, "__import__", falso)
+    runners = pipeline.default_runners()
+    assert 1 in runners
+    with pytest.raises(ModuleNotFoundError):
+        runners[1](tmp_path)

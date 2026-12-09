@@ -51,3 +51,13 @@ def test_run_le_brief_e_grava_na_pasta_da_etapa(tmp_path):
     planta.run(tmp_path)
     assert (tmp_path / "01-planta" / "planta.json").is_file()
     assert (tmp_path / "01-planta" / "planta.png").is_file()
+
+
+def test_brief_sem_ambientes_da_erro_claro(tmp_path):
+    with pytest.raises(ValueError, match="ao menos um ambiente"):
+        planta.desenhar_planta({"lote": LOTE, "ambientes": []}, tmp_path)
+
+
+def test_brief_sem_lote_da_erro_claro(tmp_path):
+    with pytest.raises(ValueError, match="lote"):
+        planta.desenhar_planta({"ambientes": [amb("Sala", 0, 0, 4, 3)]}, tmp_path)

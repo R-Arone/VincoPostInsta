@@ -14,6 +14,11 @@ W, H, MARGEM = 1080, 1350, 80
 CONTA = "vinco.arquitetura"
 
 
+def _nome_asset(imagem: str) -> str:
+    """Pasta + nome, para que 06-render/fachada.png e 07-acabamento/ia/fachada.png não colidam."""
+    return "-".join(Path(imagem).parts[-2:])
+
+
 def _cores(preset: dict) -> dict:
     p = preset.get("visual", {}).get("palette", {})
     return {"paper": p.get("paper", "#F4EEE3"), "ink": p.get("ink", "#31251E"), "gray": p.get("warm_gray", "#5B483A")}
@@ -33,7 +38,7 @@ def montar_composicao(storyboard: dict, preset: dict) -> dict:
     origem = storyboard.get("origem", "render")
     slides = []
     for i, s in enumerate(storyboard["slides"]):
-        imagem = f"assets/{Path(s['imagem']).name}"
+        imagem = f"assets/{_nome_asset(s['imagem'])}"
         if i == 0:
             camadas = [
                 {"type": "image", "path": imagem, "box": [0, 0, W, H]},
@@ -81,7 +86,7 @@ def run(project: Path, pptx: bool = True) -> None:
         origem = project / s["imagem"]
         if not origem.is_file():
             raise FileNotFoundError(f"Imagem não encontrada: {origem.name} (esperada em {s['imagem']}).")
-        shutil.copyfile(origem, assets / origem.name)
+        shutil.copyfile(origem, assets / _nome_asset(s["imagem"]))
     composicao = montar_composicao(storyboard, _carregar_preset(project))
     (pasta / "composicao.json").write_text(json.dumps(composicao, ensure_ascii=False, indent=2), encoding="utf-8")
     saida = pasta / "slides-saida"

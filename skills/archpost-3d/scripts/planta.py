@@ -40,7 +40,11 @@ def validar_ambientes(lote: dict, ambientes: List[dict]) -> None:
 
 
 def desenhar_planta(brief: dict, destino: Path) -> dict:
-    lote, ambientes = brief["lote"], brief["ambientes"]
+    if "lote" not in brief:
+        raise ValueError("O briefing precisa de lote: {largura_m, comprimento_m}.")
+    lote, ambientes = brief["lote"], brief.get("ambientes", [])
+    if not ambientes:
+        raise ValueError("O briefing precisa de ao menos um ambiente.")
     validar_ambientes(lote, ambientes)
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
