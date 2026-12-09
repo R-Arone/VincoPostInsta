@@ -55,3 +55,15 @@ def test_mark_stage_persiste(tmp_path):
     projeto = pipeline.init_project(tmp_path, "casa-teste")
     pipeline.mark_stage(projeto, 2, "feito")
     assert json.loads((projeto / "pipeline.json").read_text(encoding="utf-8"))["status"]["2"] == "feito"
+
+
+def test_cli_mark_atualiza_status(tmp_path):
+    pipeline.init_project(tmp_path, "casa-teste")
+    codigo = pipeline.main(["--raiz", str(tmp_path), "mark", "casa-teste", "2", "feito"])
+    assert codigo == 0
+    assert pipeline.load_manifest(tmp_path / "casa-teste")["status"]["2"] == "feito"
+
+
+def test_cli_status_projeto_inexistente_nao_levanta(tmp_path, capsys):
+    assert pipeline.main(["--raiz", str(tmp_path), "status", "nao-existe"]) == 2
+    assert "pipeline.json" in capsys.readouterr().err

@@ -165,6 +165,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_init.add_argument("--etapas")
     p_status = sub.add_parser("status")
     p_status.add_argument("slug")
+    p_mark = sub.add_parser("mark")
+    p_mark.add_argument("slug")
+    p_mark.add_argument("etapa", type=int)
+    p_mark.add_argument("status")
     p_run = sub.add_parser("run")
     p_run.add_argument("slug")
     p_run.add_argument("--etapas")
@@ -175,6 +179,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         project = Path(args.raiz) / args.slug
         manifest = load_manifest(project)
+        if args.cmd == "mark":
+            mark_stage(project, args.etapa, args.status)
+            return 0
         if args.cmd == "status":
             for stage in STAGES:
                 marca = "*" if stage.id in manifest["etapas"] else " "

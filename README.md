@@ -72,6 +72,23 @@ Os exemplos usam `$archpost` no Codex. No Claude Code, use `/archpost`. No Claud
 
 Para experimentar só a edição no Canva, gere o PPTX da composição de exemplo conforme o [teste local](#teste-local).
 
+## Pipeline 3D (Archpost 3D)
+
+A skill [`skills/archpost-3d`](skills/archpost-3d/) leva um projeto novo do briefing até o carrossel, em etapas que rodam juntas ou separadas: planta, modelo 3D no Blender, componentes do 3D Warehouse, câmeras, render Cycles/OptiX, acabamento por IA opcional, conteúdo e Canva. Cada etapa grava arquivos editáveis em `projetos/<nome>/NN-etapa/`.
+
+```sh
+python skills/archpost-3d/scripts/pipeline.py init casa-01 --etapas 1,3,5,6
+python skills/archpost-3d/scripts/pipeline.py run casa-01 --etapas 1,3,5,6
+python skills/archpost-3d/scripts/pipeline.py status casa-01
+```
+
+| Onde | O que roda |
+|---|---|
+| Claude Code ou Codex no Windows, com Blender 4.2 e GPU NVIDIA | Todas as etapas. Informe o `blender.exe` em `skills/archpost-3d/caminho-blender.txt` ou na variável `ARCHPOST_BLENDER`. |
+| Claude no navegador | Etapas 00, 01, 02, 08 e 09, a partir de renders que você anexar. Empacote com `git archive --format=zip --output=archpost-3d-claude.zip HEAD:skills archpost-3d`. |
+
+O 3D Warehouse não tem API pública: a busca é assistida e cada download precisa da sua autorização. Veja o [design](docs/superpowers/specs/2026-12-09-pipeline-3d-archpost-design.md) e o [plano](docs/superpowers/plans/2026-12-09-pipeline-3d-archpost.md). Testes: `python -m pytest skills/archpost-3d/tests`.
+
 ## Como atualizar a instalação
 
 Um push coloca a versão nova no GitHub. A atualização de quem usa a skill depende de como instalou:

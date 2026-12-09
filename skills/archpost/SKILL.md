@@ -27,6 +27,7 @@ Aceite formato e quantidade como opcionais. Com tema e referência resolvidos, a
 
 - Verifique o catálogo atual, os arquivos de skill quando acessíveis e os conectores ativos. Confirme nome, capacidade, dependências e permissões antes de executar. Consulte a rota por formato e os fallbacks em [produção e entrega](references/production.md). Use apenas os recursos pertinentes.
 - Priorize a geração nativa de imagens para fotos, renders e ilustrações. Inspecione os recursos efetivamente instalados antes de recorrer a bibliotecas externas. Use a composição local quando faltarem as skills opcionais, aproveitando o [renderizador incluído](references/local-renderer.md) quando adequado.
+- Se o pedido envolver planta, modelo 3D, componentes do 3D Warehouse ou renders no Blender, use a skill `archpost-3d` (pasta irmã) para essas etapas e volte aqui para o conteúdo e o Canva.
 - Se o usuário trouxer fotos, SketchUp, AutoCAD ou LayOut, ou pedir um arquivo para editar no Canva, siga [projetos de arquitetura e Canva](references/project-and-canva.md). Mantenha as fontes editáveis do projeto e do post vinculadas pelo render da revisão correta.
 
 ## 4. Produzir

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Archpost 3D"
+  short_description: "Do briefing ao carrossel com modelo 3D no Blender"
+  default_prompt: "Use $archpost-3d para criar um projeto novo de casa greco-goiana, da planta ao carrossel."
